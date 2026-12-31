@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Balaji Institute — Janakpuri, New Delhi | Client Presentation Demo</title>
+  <meta name="description" content="Client presentation demo website for Shree Balaji Institute, Janakpuri, New Delhi. Features editable course cards, teaching methodology, sample faculty profiles, student gallery, FAQ accordion, and WhatsApp admission enquiry." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Shree Balaji Institute — Janakpuri, New Delhi (Demo)" />
+  <meta property="og:description" content="Premium academic coaching institute demo featuring deep royal blue and warm orange design." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans (Headings) + Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#081838',
+              900: '#0F2A5E',
+              800: '#163A7D',
+              700: '#1E4C9E',
+            },
+            warm: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+            slateBg: '#F4F7FC',
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 12px 32px -12px rgba(15, 42, 94, 0.12)',
+            cardHover: '0 22px 44px -16px rgba(15, 42, 94, 0.2)',
+            orangeGlow: '0 10px 26px -8px rgba(249, 115, 22, 0.48)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Accordion animation */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.32s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-icon {
+      transition: transform 0.28s ease;
+    }
+    .accordion-item[data-open="true"] .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Floating WhatsApp subtle pulse */
+    @keyframes waPulse {
+      0% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(249, 115, 22, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+    }
+    .wa-pulse {
+      animation: waPulse 2.4s infinite;
+    }
+
+    /* Toast slide-in */
+    #toastNotification {
+      transition: transform 0.32s ease, opacity 0.32s ease;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    section[id] {
+      scroll-margin-top: 88px;
+    }
+  </style>
+</head>
+<body class="bg-white text-royal-900 font-sans antialiased selection:bg-warm-400/30 selection:text-royal-950">
+
+  <!-- Top Demo Notice Bar -->
+  <div class="bg-royal-950 text-white/90 text-xs border-b border-warm-500/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-warm-500 text-white">
+          Demo Content
+        </span>
+        <span>Shree Balaji Institute, Janakpuri — Replaceable placeholders for courses, faculty, contact &amp; WhatsApp.</span>
+      </div>
+      <a href="#waConfigBar" class="text-warm-400 hover:text-white underline underline-offset-2 font-medium transition">
+        Edit Demo WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- 1. Sticky Top Header & Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-royal-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo with Academic Crest SVG -->
+        <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-11 h-11 rounded-xl bg-royal-900 flex items-center justify-center shadow-sm border border-warm-500/40 group-hover:scale-105 transition">
+            <svg class="w-6 h-6 text-warm-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3L2 8l10 5 10-5-10-5z" />
+              <path d="M6 10.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-5.5" />
+              <path d="M22 8v6" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-heading text-lg sm:text-xl font-extrabold text-royal-900 tracking-tight">
+              Shree Balaji Institute
+            </span>
+            <span class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-warm-600">
+              Janakpuri, New Delhi
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-royal-800" aria-label="Main Navigation">
+          <a href="#home" class="hover:text-warm-600 transition">Home</a>
+          <a href="#about" class="hover:text-warm-600 transition">About</a>
+          <a href="#courses" class="hover:text-warm-600 transition">Courses</a>
+          <a href="#methodology" class="hover:text-warm-600 transition">Methodology</a>
+          <a href="#faculty" class="hover:text-warm-600 transition">Faculty</a>
+          <a href="#gallery" class="hover:text-warm-600 transition">Gallery</a>
+          <a href="#faq" class="hover:text-warm-600 transition">FAQ</a>
+          <a href="#contact" class="hover:text-warm-600 transition">Contact</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden md:flex items-center gap-2.5">
+          <a href="#enquiry" class="px-5 py-2.5 rounded-xl bg-warm-500 text-white text-sm font-semibold hover:bg-warm-600 transition shadow-orangeGlow">
+            Admission Enquiry
+          </a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button type="button" id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl border border-royal-900/15 text-royal-900 hover:bg-slateBg" aria-label="Toggle Menu" aria-expanded="false">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div id="mobileDrawer" class="hidden lg:hidden bg-white border-t border-royal-900/10">
+      <div class="px-5 py-5 space-y-2.5">
+        <a href="#home" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">Home</a>
+        <a href="#about" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">About</a>
+        <a href="#courses" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">Courses</a>
+        <a href="#methodology" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">Methodology</a>
+        <a href="#faculty" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">Faculty</a>
+        <a href="#gallery" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">Gallery</a>
+        <a href="#faq" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">FAQ</a>
+        <a href="#contact" class="mobile-link block py-2 text-sm font-semibold text-royal-900 hover:text-warm-600">Contact</a>
+        <div class="pt-3 border-t border-royal-900/10 flex flex-col gap-2">
+          <a href="#enquiry" class="mobile-link w-full py-3 rounded-xl bg-warm-500 text-white text-center text-sm font-semibold">Admission Enquiry</a>
+          <a id="drawerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-royal-900 text-white text-center text-sm font-semibold">Enquire on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Home / Hero Section -->
+    <section id="home" class="relative bg-royal-900 text-white overflow-hidden">
+      <!-- Background educational banner overlay -->
+      <div class="absolute inset-0 bg-gradient-to-br from-royal-950 via-royal-900/95 to-royal-800/90 z-10"></div>
+      <img
+        src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1600&q=80"
+        alt="Classroom learning background banner"
+        class="absolute inset-0 w-full h-full object-cover opacity-20"
+        onerror="this.style.display='none';"
+      />
+
+      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Hero Left Copy -->
+        <div class="lg:col-span-6 space-y-6 reveal">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-warm-400/40 text-xs font-semibold text-warm-400">
+            <span>Janakpuri, New Delhi</span>
+            <span class="opacity-60">•</span>
+            <span>Demo Content • Replaceable Placeholders</span>
+          </div>
+
+          <h1 class="font-heading text-4xl sm:text-5xl lg:text-[54px] font-extrabold leading-[1.12] tracking-tight">
+            Building Strong Foundations for <span class="text-warm-400">Future Achievers</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+            Shree Balaji Institute (Client Demo Showcase) is designed to present a focused, structured academic coaching experience in Janakpuri, New Delhi—combining concept clarity, guided practice, and parent communication.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#enquiry" class="px-6 py-3.5 rounded-xl bg-warm-500 text-white font-semibold text-sm sm:text-base hover:bg-warm-600 transition shadow-orangeGlow">
+              Book Admission Enquiry
+            </a>
+            <a id="heroWaLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 text-white border border-white/25 font-semibold text-sm sm:text-base hover:bg-white/20 transition">
+              <svg class="w-4 h-4 fill-current text-warm-400" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+              <span>Enquire on WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right Collage -->
+        <div class="lg:col-span-6 reveal">
+          <div class="grid grid-cols-12 gap-3.5 sm:gap-4">
+            <div class="col-span-7 relative rounded-2xl overflow-hidden border border-white/20 shadow-cardHover">
+              <img
+                src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80"
+                alt="Students studying together"
+                class="w-full h-64 sm:h-80 object-cover"
+                onerror="this.src='https://placehold.co/800x600/163A7D/FFFFFF?text=Students+Studying';"
+              />
+              <span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-md bg-royal-950/80 text-[10px] font-semibold text-warm-400">
+                Demo Photo • Students Studying
+              </span>
+            </div>
+            <div class="col-span-5 flex flex-col gap-3.5 sm:gap-4">
+              <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-cardHover flex-1">
+                <img
+                  src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=80"
+                  alt="Academic books and study material"
+                  class="w-full h-32 sm:h-[152px] object-cover"
+                  onerror="this.src='https://placehold.co/600x400/163A7D/FB923C?text=Books+%26+Notes';"
+                />
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-royal-950/80 text-[10px] text-white/90">
+                  Demo • Study Material
+                </span>
+              </div>
+              <div class="relative rounded-2xl overflow-hidden border border-white/20 shadow-cardHover flex-1">
+                <img
+                  src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=700&q=80"
+                  alt="Teacher guiding students"
+                  class="w-full h-32 sm:h-[152px] object-cover"
+                  onerror="this.src='https://placehold.co/600x400/0F2A5E/FFFFFF?text=Teacher+Guidance';"
+                />
+                <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-royal-950/80 text-[10px] text-white/90">
+                  Demo • Guidance
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable Highlight Strip Below Hero -->
+      <div class="relative z-20 bg-royal-950/90 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 text-center sm:text-left">
+          <div class="flex items-center justify-center sm:justify-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-warm-500 shrink-0"></span>
+            <span class="text-xs sm:text-sm font-semibold text-white/90">[Editable: Years of Guidance]</span>
+          </div>
+          <div class="flex items-center justify-center sm:justify-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-warm-500 shrink-0"></span>
+            <span class="text-xs sm:text-sm font-semibold text-white/90">[Editable: Small Batch Size]</span>
+          </div>
+          <div class="flex items-center justify-center sm:justify-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-warm-500 shrink-0"></span>
+            <span class="text-xs sm:text-sm font-semibold text-white/90">[Editable: Regular Assessments]</span>
+          </div>
+          <div class="flex items-center justify-center sm:justify-start gap-3">
+            <span class="w-2.5 h-2.5 rounded-full bg-warm-500 shrink-0"></span>
+            <span class="text-xs sm:text-sm font-semibold text-white/90">[Editable: Parent Updates]</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. About the Institute Section -->
+    <section id="about" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 reveal">
+          <div class="relative rounded-3xl overflow-hidden shadow-card border border-royal-900/10">
+            <img
+              src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=80"
+              alt="Focused learning desk"
+              loading="lazy"
+              class="w-full h-80 sm:h-[420px] object-cover"
+              onerror="this.src='https://placehold.co/900x600/F4F7FC/0F2A5E?text=About+Institute+Demo';"
+            />
+            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-royal-900/90 text-white text-xs font-semibold">
+              Demo Image • Replaceable Placeholder
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5 reveal">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-warm-600">
+            <span>About the Institute</span>
+            <span class="px-2 py-0.5 rounded bg-slateBg text-royal-800 border border-royal-900/10 normal-case tracking-normal">Editable Copy</span>
+          </div>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900 leading-tight">
+            Committed to Clear Concepts &amp; Steady Progress
+          </h2>
+          <p class="text-royal-800/85 leading-relaxed">
+            Welcome to <strong>Shree Balaji Institute, Janakpuri</strong> (demo presentation). Replace this paragraph with the institute’s verified introduction, founding story, academic focus, and local community commitment.
+          </p>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Our sample philosophy centers on helping learners build durable study habits, ask questions freely, and track improvement step by step through structured practice and timely feedback.
+          </p>
+
+          <!-- Mission & Vision Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+            <div class="p-5 rounded-2xl bg-slateBg border border-royal-900/10 hover:border-warm-400 transition">
+              <div class="w-9 h-9 rounded-lg bg-royal-900 text-warm-400 flex items-center justify-center font-heading font-bold text-sm mb-3">M</div>
+              <h3 class="font-heading font-bold text-royal-900 text-base">Our Mission (Editable)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                [Replace with verified mission statement focusing on academic clarity, discipline, and student mentorship.]
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-slateBg border border-royal-900/10 hover:border-warm-400 transition">
+              <div class="w-9 h-9 rounded-lg bg-warm-500 text-white flex items-center justify-center font-heading font-bold text-sm mb-3">V</div>
+              <h3 class="font-heading font-bold text-royal-900 text-base">Our Vision (Editable)</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
+                [Replace with verified vision statement describing long-term educational impact in Janakpuri and beyond.]
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Courses and Programs Section -->
+    <section id="courses" class="py-20 lg:py-24 bg-slateBg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-warm-600 mb-2">
+              <span>Courses &amp; Programs</span>
+              <span class="px-2 py-0.5 rounded bg-white border border-warm-400/40 text-royal-900 normal-case tracking-normal">Demo Content • Editable</span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900">
+              Academic Tracks (Placeholder Catalog)
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+              Filter categories below. Click <strong>Enquire Now</strong> on any card to jump to the Admission Enquiry form with that course pre-selected.
+            </p>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Courses">
+            <button type="button" data-course-filter="all" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-royal-900 text-white transition">All</button>
+            <button type="button" data-course-filter="foundation" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-royal-900 border border-royal-900/15 hover:border-warm-500 transition">School / Foundation</button>
+            <button type="button" data-course-filter="senior" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-royal-900 border border-royal-900/15 hover:border-warm-500 transition">Senior Secondary</button>
+            <button type="button" data-course-filter="competitive" class="course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-royal-900 border border-royal-900/15 hover:border-warm-500 transition">Competitive / Custom</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Course Card 1 -->
+          <article data-category="foundation" class="course-card bg-white rounded-2xl overflow-hidden border border-royal-900/10 shadow-card hover:shadow-cardHover transition flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-royal-900">
+                <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80" alt="Foundation classroom demo" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x400/163A7D/FFFFFF?text=Foundation+Demo';" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-royal-900/90 text-white text-[11px] font-semibold">School / Foundation</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white">Demo Image</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-royal-900">Foundation Program [Editable]</h3>
+                <p class="text-xs font-semibold text-warm-600 mt-1">Class Level: [Classes VI–VIII Placeholder]</p>
+                <p class="text-sm text-slate-600 mt-2.5">Subjects: [Subject 1], [Subject 2], [Subject 3] — editable placeholder.</p>
+                <p class="text-sm font-semibold text-royal-900 mt-4 pt-3 border-t border-slate-100">[Fee Structure: On Request / Editable]</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex gap-2.5">
+              <button type="button" data-select-course="Foundation Program [Editable]" class="flex-1 py-2.5 rounded-xl bg-warm-500 text-white text-sm font-semibold hover:bg-warm-600 transition">Enquire Now</button>
+              <a href="#" data-wa-course="Foundation Program [Editable]" target="_blank" rel="noopener noreferrer" class="course-wa-link px-3.5 py-2.5 rounded-xl bg-royal-900/5 text-royal-900 border border-royal-900/15 text-sm font-semibold hover:bg-royal-900 hover:text-white transition">WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Course Card 2 -->
+          <article data-category="foundation" class="course-card bg-white rounded-2xl overflow-hidden border border-royal-900/10 shadow-card hover:shadow-cardHover transition flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-royal-900">
+                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=800&q=80" alt="Secondary board study demo" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x400/163A7D/FFFFFF?text=Secondary+Demo';" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-royal-900/90 text-white text-[11px] font-semibold">School / Foundation</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white">Demo Image</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-royal-900">Secondary Board Track [Editable]</h3>
+                <p class="text-xs font-semibold text-warm-600 mt-1">Class Level: [Classes IX–X Placeholder]</p>
+                <p class="text-sm text-slate-600 mt-2.5">Subjects: [Subject 1], [Subject 2], [Subject 3] — editable placeholder.</p>
+                <p class="text-sm font-semibold text-royal-900 mt-4 pt-3 border-t border-slate-100">[Fee Structure: On Request / Editable]</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex gap-2.5">
+              <button type="button" data-select-course="Secondary Board Track [Editable]" class="flex-1 py-2.5 rounded-xl bg-warm-500 text-white text-sm font-semibold hover:bg-warm-600 transition">Enquire Now</button>
+              <a href="#" data-wa-course="Secondary Board Track [Editable]" target="_blank" rel="noopener noreferrer" class="course-wa-link px-3.5 py-2.5 rounded-xl bg-royal-900/5 text-royal-900 border border-royal-900/15 text-sm font-semibold hover:bg-royal-900 hover:text-white transition">WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Course Card 3 -->
+          <article data-category="senior" class="course-card bg-white rounded-2xl overflow-hidden border border-royal-900/10 shadow-card hover:shadow-cardHover transition flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-royal-900">
+                <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=800&q=80" alt="Senior secondary science demo" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x400/163A7D/FFFFFF?text=Science+Demo';" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-warm-500 text-white text-[11px] font-semibold">Senior Secondary</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white">Demo Image</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-royal-900">Senior Secondary Science [Editable]</h3>
+                <p class="text-xs font-semibold text-warm-600 mt-1">Class Level: [Classes XI–XII Placeholder]</p>
+                <p class="text-sm text-slate-600 mt-2.5">Subjects: [Subject 1], [Subject 2], [Subject 3] — editable placeholder.</p>
+                <p class="text-sm font-semibold text-royal-900 mt-4 pt-3 border-t border-slate-100">[Fee Structure: On Request / Editable]</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex gap-2.5">
+              <button type="button" data-select-course="Senior Secondary Science [Editable]" class="flex-1 py-2.5 rounded-xl bg-warm-500 text-white text-sm font-semibold hover:bg-warm-600 transition">Enquire Now</button>
+              <a href="#" data-wa-course="Senior Secondary Science [Editable]" target="_blank" rel="noopener noreferrer" class="course-wa-link px-3.5 py-2.5 rounded-xl bg-royal-900/5 text-royal-900 border border-royal-900/15 text-sm font-semibold hover:bg-royal-900 hover:text-white transition">WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Course Card 4 -->
+          <article data-category="senior" class="course-card bg-white rounded-2xl overflow-hidden border border-royal-900/10 shadow-card hover:shadow-cardHover transition flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-royal-900">
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Commerce study demo" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x400/163A7D/FFFFFF?text=Commerce+Demo';" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-warm-500 text-white text-[11px] font-semibold">Senior Secondary</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white">Demo Image</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-royal-900">Commerce &amp; Humanities [Editable]</h3>
+                <p class="text-xs font-semibold text-warm-600 mt-1">Class Level: [Classes XI–XII Placeholder]</p>
+                <p class="text-sm text-slate-600 mt-2.5">Subjects: [Subject 1], [Subject 2], [Subject 3] — editable placeholder.</p>
+                <p class="text-sm font-semibold text-royal-900 mt-4 pt-3 border-t border-slate-100">[Fee Structure: On Request / Editable]</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex gap-2.5">
+              <button type="button" data-select-course="Commerce & Humanities [Editable]" class="flex-1 py-2.5 rounded-xl bg-warm-500 text-white text-sm font-semibold hover:bg-warm-600 transition">Enquire Now</button>
+              <a href="#" data-wa-course="Commerce & Humanities [Editable]" target="_blank" rel="noopener noreferrer" class="course-wa-link px-3.5 py-2.5 rounded-xl bg-royal-900/5 text-royal-900 border border-royal-900/15 text-sm font-semibold hover:bg-royal-900 hover:text-white transition">WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Course Card 5 -->
+          <article data-category="competitive" class="course-card bg-white rounded-2xl overflow-hidden border border-royal-900/10 shadow-card hover:shadow-cardHover transition flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-royal-900">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Competitive prep demo" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x400/163A7D/FFFFFF?text=Competitive+Demo';" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-royal-950 text-warm-400 text-[11px] font-semibold">Competitive / Custom</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white">Demo Image</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-royal-900">Entrance Prep Batch [Editable]</h3>
+                <p class="text-xs font-semibold text-warm-600 mt-1">Class Level: [Target Exam Placeholder]</p>
+                <p class="text-sm text-slate-600 mt-2.5">Subjects: [Module 1], [Module 2], [Test Series] — editable placeholder.</p>
+                <p class="text-sm font-semibold text-royal-900 mt-4 pt-3 border-t border-slate-100">[Fee Structure: On Request / Editable]</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex gap-2.5">
+              <button type="button" data-select-course="Entrance Prep Batch [Editable]" class="flex-1 py-2.5 rounded-xl bg-warm-500 text-white text-sm font-semibold hover:bg-warm-600 transition">Enquire Now</button>
+              <a href="#" data-wa-course="Entrance Prep Batch [Editable]" target="_blank" rel="noopener noreferrer" class="course-wa-link px-3.5 py-2.5 rounded-xl bg-royal-900/5 text-royal-900 border border-royal-900/15 text-sm font-semibold hover:bg-royal-900 hover:text-white transition">WhatsApp</a>
+            </div>
+          </article>
+
+          <!-- Course Card 6 -->
+          <article data-category="competitive" class="course-card bg-white rounded-2xl overflow-hidden border border-royal-900/10 shadow-card hover:shadow-cardHover transition flex flex-col justify-between reveal">
+            <div>
+              <div class="relative h-44 overflow-hidden bg-royal-900">
+                <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Custom batch mentoring demo" loading="lazy" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/700x400/163A7D/FFFFFF?text=Custom+Batch';" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-royal-950 text-warm-400 text-[11px] font-semibold">Competitive / Custom</span>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-[10px] text-white">Demo Image</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-heading text-xl font-bold text-royal-900">Custom / Revision Batch [Editable]</h3>
+                <p class="text-xs font-semibold text-warm-600 mt-1">Class Level: [Seasonal / Flexible Placeholder]</p>
+                <p class="text-sm text-slate-600 mt-2.5">Subjects: [Topic Revision], [Mock Drills] — editable placeholder.</p>
+                <p class="text-sm font-semibold text-royal-900 mt-4 pt-3 border-t border-slate-100">[Fee Structure: On Request / Editable]</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 flex gap-2.5">
+              <button type="button" data-select-course="Custom / Revision Batch [Editable]" class="flex-1 py-2.5 rounded-xl bg-warm-500 text-white text-sm font-semibold hover:bg-warm-600 transition">Enquire Now</button>
+              <a href="#" data-wa-course="Custom / Revision Batch [Editable]" target="_blank" rel="noopener noreferrer" class="course-wa-link px-3.5 py-2.5 rounded-xl bg-royal-900/5 text-royal-900 border border-royal-900/15 text-sm font-semibold hover:bg-royal-900 hover:text-white transition">WhatsApp</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Teaching Methodology Section -->
+    <section id="methodology" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-warm-600 mb-2">
+            <span>Teaching Methodology</span>
+            <span class="px-2 py-0.5 rounded bg-slateBg text-royal-900 normal-case tracking-normal">Editable Process</span>
+          </div>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900">
+            4-Step Structured Learning Process
+          </h2>
+          <p class="text-slate-600 mt-2 text-sm sm:text-base">
+            Replace or tailor each step below to reflect the institute’s verified classroom workflow.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="relative p-6 rounded-2xl bg-slateBg border border-royal-900/10 hover:border-warm-500 transition reveal">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-royal-900 text-warm-400 font-heading font-extrabold text-sm mb-4">01</span>
+            <h3 class="font-heading text-lg font-bold text-royal-900">Concept Clarity</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              [Editable placeholder]: Foundational concepts introduced step-by-step with clear examples and structured notes.
+            </p>
+          </div>
+          <div class="relative p-6 rounded-2xl bg-slateBg border border-royal-900/10 hover:border-warm-500 transition reveal">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-royal-900 text-warm-400 font-heading font-extrabold text-sm mb-4">02</span>
+            <h3 class="font-heading text-lg font-bold text-royal-900">Guided Practice</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              [Editable placeholder]: Topic-wise worksheets and supervised problem solving to build accuracy and speed.
+            </p>
+          </div>
+          <div class="relative p-6 rounded-2xl bg-slateBg border border-royal-900/10 hover:border-warm-500 transition reveal">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-royal-900 text-warm-400 font-heading font-extrabold text-sm mb-4">03</span>
+            <h3 class="font-heading text-lg font-bold text-royal-900">Regular Testing &amp; Analysis</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              [Editable placeholder]: Periodic assessments with actionable feedback highlighting strengths and revision areas.
+            </p>
+          </div>
+          <div class="relative p-6 rounded-2xl bg-slateBg border border-royal-900/10 hover:border-warm-500 transition reveal">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-warm-500 text-white font-heading font-extrabold text-sm mb-4">04</span>
+            <h3 class="font-heading text-lg font-bold text-royal-900">Doubt Resolution &amp; Mentorship</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              [Editable placeholder]: Dedicated doubt-clearing slots and individualized academic check-ins.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Why Choose Us Section -->
+    <section id="why-us" class="py-20 lg:py-24 bg-royal-900 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.14em] text-warm-400">Why Choose Us • Editable Features</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold mt-2">
+            Key Pillars of a Focused Classroom
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl bg-royal-800/80 border border-white/10 hover:border-warm-400/60 transition reveal">
+            <div class="w-10 h-10 rounded-xl bg-warm-500/20 text-warm-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 20.055a12.083 12.083 0 01-6.16-9.477L12 14z"/></svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Experienced Faculty (Placeholder)</h3>
+            <p class="text-sm text-white/75 mt-2">[Editable description of faculty background and teaching approach.]</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-royal-800/80 border border-white/10 hover:border-warm-400/60 transition reveal">
+            <div class="w-10 h-10 rounded-xl bg-warm-500/20 text-warm-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6 5.87v-2a4 4 0 00-3-3.87m6-4a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Personalized Attention</h3>
+            <p class="text-sm text-white/75 mt-2">[Editable description of batch size limits and individual mentoring.]</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-royal-800/80 border border-white/10 hover:border-warm-400/60 transition reveal">
+            <div class="w-10 h-10 rounded-xl bg-warm-500/20 text-warm-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Structured Study Material</h3>
+            <p class="text-sm text-white/75 mt-2">[Editable description of notes, worksheets, and revision booklets.]</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-royal-800/80 border border-white/10 hover:border-warm-400/60 transition reveal">
+            <div class="w-10 h-10 rounded-xl bg-warm-500/20 text-warm-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-6m4 6V7m4 10v-4M5 20h14"/></svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Performance Tracking</h3>
+            <p class="text-sm text-white/75 mt-2">[Editable description of test schedules and progress reviews.]</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-royal-800/80 border border-white/10 hover:border-warm-400/60 transition reveal">
+            <div class="w-10 h-10 rounded-xl bg-warm-500/20 text-warm-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Safe &amp; Focused Classroom</h3>
+            <p class="text-sm text-white/75 mt-2">[Editable description of disciplined, distraction-free environment.]</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-royal-800/80 border border-white/10 hover:border-warm-400/60 transition reveal">
+            <div class="w-10 h-10 rounded-xl bg-warm-500/20 text-warm-400 flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+            </div>
+            <h3 class="font-heading text-lg font-bold">Regular Parent Communication</h3>
+            <p class="text-sm text-white/75 mt-2">[Editable description of attendance and progress updates.]</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Faculty Section -->
+    <section id="faculty" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-warm-600 mb-2">
+              <span>Faculty</span>
+              <span class="px-2 py-0.5 rounded bg-orange-50 border border-warm-400/50 text-warm-700 normal-case tracking-normal">Sample Demo Profile</span>
+            </div>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900">
+              Academic Team (Placeholders)
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600 max-w-md">
+            No real faculty names or credentials are used here. Replace every card below with verified institute profiles.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="rounded-2xl bg-slateBg border border-royal-900/10 overflow-hidden shadow-card hover:shadow-cardHover transition reveal">
+            <div class="relative h-56 bg-royal-900 flex items-center justify-center">
+              <div class="w-24 h-24 rounded-full bg-royal-800 border-2 border-warm-400/60 flex items-center justify-center text-warm-400 font-heading text-2xl font-bold">F1</div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-warm-500 text-white text-[10px] font-bold uppercase tracking-wide">Sample Demo Profile</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-heading text-base font-bold text-royal-900">Faculty Member Name [Editable]</h3>
+              <p class="text-xs font-semibold text-warm-600 mt-1">Subject / Department [Editable]</p>
+              <p class="text-xs text-slate-600 mt-2">Qualification &amp; Experience [Editable]</p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-slateBg border border-royal-900/10 overflow-hidden shadow-card hover:shadow-cardHover transition reveal">
+            <div class="relative h-56 bg-royal-900 flex items-center justify-center">
+              <div class="w-24 h-24 rounded-full bg-royal-800 border-2 border-warm-400/60 flex items-center justify-center text-warm-400 font-heading text-2xl font-bold">F2</div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-warm-500 text-white text-[10px] font-bold uppercase tracking-wide">Sample Demo Profile</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-heading text-base font-bold text-royal-900">Faculty Member Name [Editable]</h3>
+              <p class="text-xs font-semibold text-warm-600 mt-1">Subject / Department [Editable]</p>
+              <p class="text-xs text-slate-600 mt-2">Qualification &amp; Experience [Editable]</p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-slateBg border border-royal-900/10 overflow-hidden shadow-card hover:shadow-cardHover transition reveal">
+            <div class="relative h-56 bg-royal-900 flex items-center justify-center">
+              <div class="w-24 h-24 rounded-full bg-royal-800 border-2 border-warm-400/60 flex items-center justify-center text-warm-400 font-heading text-2xl font-bold">F3</div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-warm-500 text-white text-[10px] font-bold uppercase tracking-wide">Sample Demo Profile</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-heading text-base font-bold text-royal-900">Faculty Member Name [Editable]</h3>
+              <p class="text-xs font-semibold text-warm-600 mt-1">Subject / Department [Editable]</p>
+              <p class="text-xs text-slate-600 mt-2">Qualification &amp; Experience [Editable]</p>
+            </div>
+          </article>
+
+          <article class="rounded-2xl bg-slateBg border border-royal-900/10 overflow-hidden shadow-card hover:shadow-cardHover transition reveal">
+            <div class="relative h-56 bg-royal-900 flex items-center justify-center">
+              <div class="w-24 h-24 rounded-full bg-royal-800 border-2 border-warm-400/60 flex items-center justify-center text-warm-400 font-heading text-2xl font-bold">F4</div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-warm-500 text-white text-[10px] font-bold uppercase tracking-wide">Sample Demo Profile</span>
+            </div>
+            <div class="p-5">
+              <h3 class="font-heading text-base font-bold text-royal-900">Faculty Member Name [Editable]</h3>
+              <p class="text-xs font-semibold text-warm-600 mt-1">Subject / Department [Editable]</p>
+              <p class="text-xs text-slate-600 mt-2">Qualification &amp; Experience [Editable]</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Student Learning Gallery -->
+    <section id="gallery" class="py-20 lg:py-24 bg-slateBg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 reveal">
+          <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-warm-600 mb-2">
+            <span>Student Learning Gallery</span>
+            <span class="px-2 py-0.5 rounded bg-white border border-warm-400/40 text-royal-900 normal-case tracking-normal">Demo Image — Replace with Institute Photos</span>
+          </div>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900">
+            Learning Spaces &amp; Study Moments
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1400&q=85" data-lightbox-caption="Classroom Session — Demo Image — Replace with Institute Photos" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card text-left reveal">
+            <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80" alt="Classroom Demo" loading="lazy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/163A7D/FFFFFF?text=Classroom+Demo';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-950/90 to-transparent text-white">
+              <span class="text-[10px] font-semibold text-warm-400 uppercase tracking-wider">Demo Image — Replace with Institute Photos</span>
+              <p class="text-sm font-semibold">Classroom Learning</p>
+            </div>
+          </button>
+
+          <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1400&q=85" data-lightbox-caption="Library & Books — Demo Image — Replace with Institute Photos" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card text-left reveal">
+            <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=800&q=80" alt="Library Demo" loading="lazy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/163A7D/FFFFFF?text=Library+Demo';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-950/90 to-transparent text-white">
+              <span class="text-[10px] font-semibold text-warm-400 uppercase tracking-wider">Demo Image — Replace with Institute Photos</span>
+              <p class="text-sm font-semibold">Library &amp; Reference Books</p>
+            </div>
+          </button>
+
+          <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1400&q=85" data-lightbox-caption="Teacher Mentoring — Demo Image — Replace with Institute Photos" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card text-left reveal">
+            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="Teacher Mentoring Demo" loading="lazy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/163A7D/FFFFFF?text=Mentoring+Demo';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-950/90 to-transparent text-white">
+              <span class="text-[10px] font-semibold text-warm-400 uppercase tracking-wider">Demo Image — Replace with Institute Photos</span>
+              <p class="text-sm font-semibold">Teacher Mentoring</p>
+            </div>
+          </button>
+
+          <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1400&q=85" data-lightbox-caption="Study Desk — Demo Image — Replace with Institute Photos" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card text-left reveal">
+            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80" alt="Study Desk Demo" loading="lazy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/163A7D/FFFFFF?text=Study+Desk';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-950/90 to-transparent text-white">
+              <span class="text-[10px] font-semibold text-warm-400 uppercase tracking-wider">Demo Image — Replace with Institute Photos</span>
+              <p class="text-sm font-semibold">Focused Study Desk</p>
+            </div>
+          </button>
+
+          <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1400&q=85" data-lightbox-caption="Peer Study — Demo Image — Replace with Institute Photos" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card text-left reveal">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=80" alt="Peer Study Demo" loading="lazy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/163A7D/FFFFFF?text=Peer+Study';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-950/90 to-transparent text-white">
+              <span class="text-[10px] font-semibold text-warm-400 uppercase tracking-wider">Demo Image — Replace with Institute Photos</span>
+              <p class="text-sm font-semibold">Collaborative Learning</p>
+            </div>
+          </button>
+
+          <button type="button" data-lightbox-src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1400&q=85" data-lightbox-caption="Seminar — Demo Image — Replace with Institute Photos" class="gallery-btn group relative rounded-2xl overflow-hidden shadow-card text-left reveal">
+            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80" alt="Seminar Demo" loading="lazy" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/800x600/163A7D/FFFFFF?text=Seminar+Demo';" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-royal-950/90 to-transparent text-white">
+              <span class="text-[10px] font-semibold text-warm-400 uppercase tracking-wider">Demo Image — Replace with Institute Photos</span>
+              <p class="text-sm font-semibold">Academic Orientation</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Admission Enquiry Section -->
+    <section id="enquiry" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Inline Config Bar -->
+        <div id="waConfigBar" class="mb-10 p-4 sm:p-5 rounded-2xl bg-slateBg border border-warm-400/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4 reveal">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-warm-600">Editable WhatsApp Placeholder Config</p>
+            <p class="text-xs text-slate-600 mt-0.5">Default: <code>CONFIG.whatsappNumber = "919999999999"</code>. Update below for live client demos.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="waConfigInput" value="919999999999" aria-label="Demo WhatsApp Number" class="w-44 px-3.5 py-2 rounded-xl bg-white border border-royal-900/20 text-sm font-mono text-royal-900 focus:outline-none focus:ring-2 focus:ring-warm-500" />
+            <button type="button" id="waConfigApplyBtn" class="px-4 py-2 rounded-xl bg-royal-900 text-white text-xs sm:text-sm font-semibold hover:bg-royal-800 transition">
+              Apply
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Info -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-warm-600">Admission Enquiry</span>
+              <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900 mt-2">
+                Start Your Enquiry via WhatsApp
+              </h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+                Complete the form to generate a formatted pre-filled WhatsApp message. All details below are editable placeholders for demo review.
+              </p>
+            </div>
+
+            <div class="space-y-3.5">
+              <div class="p-4 rounded-2xl bg-slateBg border border-royal-900/10 flex gap-3.5">
+                <span class="w-8 h-8 rounded-lg bg-royal-900 text-warm-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                <div>
+                  <h3 class="font-heading font-bold text-sm text-royal-900">Submit Enquiry Details</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Share student name, mobile number, and class/subject of interest.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slateBg border border-royal-900/10 flex gap-3.5">
+                <span class="w-8 h-8 rounded-lg bg-royal-900 text-warm-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                <div>
+                  <h3 class="font-heading font-bold text-sm text-royal-900">Schedule Counseling [Editable]</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Discuss batch timings, syllabus plan, and trial class availability.</p>
+                </div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slateBg border border-royal-900/10 flex gap-3.5">
+                <span class="w-8 h-8 rounded-lg bg-warm-500 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                <div>
+                  <h3 class="font-heading font-bold text-sm text-royal-900">Confirm Enrollment [Editable]</h3>
+                  <p class="text-xs text-slate-600 mt-0.5">Complete paperwork and receive your study schedule.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="admissionForm" novalidate class="rounded-3xl bg-royal-900 text-white p-6 sm:p-9 shadow-cardHover border border-warm-500/30 space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="studentName" class="block text-sm font-medium text-white/90 mb-1.5">Student Name *</label>
+                  <input type="text" id="studentName" required placeholder="e.g., Student Name" class="w-full px-4 py-3 rounded-xl bg-royal-800 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-warm-400" />
+                </div>
+                <div>
+                  <label for="mobileNumber" class="block text-sm font-medium text-white/90 mb-1.5">Mobile Number *</label>
+                  <input type="tel" id="mobileNumber" required placeholder="e.g., 99999XXXXX" class="w-full px-4 py-3 rounded-xl bg-royal-800 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-warm-400" />
+                </div>
+              </div>
+
+              <div>
+                <label for="courseSelect" class="block text-sm font-medium text-white/90 mb-1.5">Class / Subject Interested In *</label>
+                <select id="courseSelect" required class="w-full px-4 py-3 rounded-xl bg-royal-800 border border-white/15 text-white focus:outline-none focus:border-warm-400">
+                  <option value="">Select a placeholder course...</option>
+                  <option value="Foundation Program [Editable]">Foundation Program [Editable]</option>
+                  <option value="Secondary Board Track [Editable]">Secondary Board Track [Editable]</option>
+                  <option value="Senior Secondary Science [Editable]">Senior Secondary Science [Editable]</option>
+                  <option value="Commerce & Humanities [Editable]">Commerce &amp; Humanities [Editable]</option>
+                  <option value="Entrance Prep Batch [Editable]">Entrance Prep Batch [Editable]</option>
+                  <option value="Custom / Revision Batch [Editable]">Custom / Revision Batch [Editable]</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="enquiryMessage" class="block text-sm font-medium text-white/90 mb-1.5">Message (Optional)</label>
+                <textarea id="enquiryMessage" rows="3" placeholder="Preferred batch timing or questions..." class="w-full px-4 py-3 rounded-xl bg-royal-800 border border-white/15 text-white placeholder:text-white/40 focus:outline-none focus:border-warm-400"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <span class="text-xs text-white/70">Target WhatsApp: <code id="waTargetLabel" class="text-warm-400">919999999999</code></span>
+                <button type="submit" class="px-7 py-3.5 rounded-xl bg-warm-500 text-white font-semibold text-sm sm:text-base hover:bg-warm-600 transition shadow-orangeGlow">
+                  Submit &amp; Open WhatsApp
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. FAQ Section -->
+    <section id="faq" class="py-20 lg:py-24 bg-slateBg">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-12 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.14em] text-warm-600">Frequently Asked Questions</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900 mt-2">
+            Common Queries (Editable Placeholders)
+          </h2>
+        </div>
+
+        <div class="space-y-3">
+          <div class="accordion-item bg-white rounded-2xl border border-royal-900/10 overflow-hidden reveal" data-open="true">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-royal-900">
+              <span>How is the admission process handled? [Editable]</span>
+              <span class="accordion-icon text-xl text-warm-500">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Placeholder answer: Replace with verified admission steps such as enquiry submission, counseling appointment, and enrollment confirmation.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-white rounded-2xl border border-royal-900/10 overflow-hidden reveal" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-royal-900">
+              <span>What are the available batch timings? [Editable]</span>
+              <span class="accordion-icon text-xl text-warm-500">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Placeholder answer: Insert weekday and weekend batch schedules once finalized with the institute.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-white rounded-2xl border border-royal-900/10 overflow-hidden reveal" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-royal-900">
+              <span>Do you offer demo classes? [Editable]</span>
+              <span class="accordion-icon text-xl text-warm-500">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Placeholder answer: Specify trial-class availability and booking instructions for parents and students.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item bg-white rounded-2xl border border-royal-900/10 overflow-hidden reveal" data-open="false">
+            <button type="button" class="accordion-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-heading font-bold text-royal-900">
+              <span>Is study material included in the fee structure? [Editable]</span>
+              <span class="accordion-icon text-xl text-warm-500">+</span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+                Placeholder answer: Add verified fee details, study-material inclusions, and payment options before going live.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Contact Us Section -->
+    <section id="contact" class="py-20 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+        <div class="lg:col-span-5 space-y-5 reveal">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.14em] text-warm-600">Contact Us</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-royal-900 mt-2">
+              Janakpuri, New Delhi
+            </h2>
+          </div>
+
+          <div class="space-y-3.5 text-sm">
+            <div class="p-4 rounded-2xl bg-slateBg border border-royal-900/10">
+              <p class="text-xs font-bold uppercase tracking-wider text-warm-600">Address [Editable]</p>
+              <p class="text-royal-900 font-medium mt-1">Shree Balaji Institute, [Building/Street], Janakpuri, New Delhi - 110058 [Editable]</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slateBg border border-royal-900/10">
+              <p class="text-xs font-bold uppercase tracking-wider text-warm-600">Phone [Editable]</p>
+              <p class="text-royal-900 font-medium mt-1">+91 99999 XXXXX [Editable]</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slateBg border border-royal-900/10">
+              <p class="text-xs font-bold uppercase tracking-wider text-warm-600">Email [Editable]</p>
+              <p class="text-royal-900 font-medium mt-1">info@example-institute.com [Editable]</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slateBg border border-royal-900/10">
+              <p class="text-xs font-bold uppercase tracking-wider text-warm-600">Timings [Editable]</p>
+              <p class="text-royal-900 font-medium mt-1">[Mon–Sat, 9:00 AM – 7:00 PM — Editable]</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 flex flex-col reveal">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span class="text-xs font-bold uppercase tracking-wider text-royal-800">Location Placeholder • Janakpuri, New Delhi</span>
+            <span class="px-2 py-0.5 rounded bg-orange-50 border border-warm-400/40 text-[10px] font-semibold text-warm-700">Replace with Verified Pin</span>
+          </div>
+          <div class="flex-1 min-h-[320px] rounded-3xl overflow-hidden border border-royal-900/15 shadow-card bg-slateBg">
+            <iframe
+              title="Janakpuri New Delhi Map Placeholder"
+              src="https://www.google.com/maps?q=Janakpuri,New+Delhi,India&output=embed"
+              class="w-full h-full min-h-[320px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Premium Footer -->
+  <footer class="bg-royal-950 text-white/85 pt-16 pb-10 border-t border-warm-500/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-royal-800 text-warm-400 flex items-center justify-center border border-warm-500/40 font-heading font-extrabold">SB</div>
+            <div>
+              <p class="font-heading text-lg font-bold text-white">Shree Balaji Institute</p>
+              <p class="text-xs text-warm-400">Janakpuri, New Delhi • Demo Presentation Website</p>
+            </div>
+          </div>
+          <p class="text-sm text-white/70 max-w-md leading-relaxed">
+            Demo Presentation Website — Content &amp; Images are Replaceable Placeholders. No real student results, awards, fees, or faculty credentials are claimed.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs hover:border-warm-400 transition">Instagram [Demo]</a>
+            <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs hover:border-warm-400 transition">Facebook [Demo]</a>
+            <a href="#contact" class="px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 text-xs hover:border-warm-400 transition">YouTube [Demo]</a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li><a href="#home" class="hover:text-warm-400 transition">Home</a></li>
+            <li><a href="#about" class="hover:text-warm-400 transition">About</a></li>
+            <li><a href="#courses" class="hover:text-warm-400 transition">Courses</a></li>
+            <li><a href="#methodology" class="hover:text-warm-400 transition">Methodology</a></li>
+            <li><a href="#faculty" class="hover:text-warm-400 transition">Faculty</a></li>
+            <li><a href="#faq" class="hover:text-warm-400 transition">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-heading text-sm font-bold uppercase tracking-wider text-white mb-4">Contact Placeholders</h3>
+          <ul class="space-y-2 text-sm text-white/75">
+            <li>Janakpuri, New Delhi - 110058</li>
+            <li>+91 99999 XXXXX [Editable]</li>
+            <li>info@example-institute.com</li>
+            <li><a id="footerWaLink" href="#" target="_blank" rel="noopener noreferrer" class="text-warm-400 hover:underline font-medium">WhatsApp Enquiry</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
+        <p>© <span id="yearSpan">2026</span> Shree Balaji Institute (Demo). Replaceable Placeholder Content.</p>
+        <p>Royal Blue &amp; Warm Orange Academic Theme</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 13. Floating WhatsApp Button -->
+  <a
+    id="floatingWaBtn"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    title="Chat on WhatsApp"
+    aria-label="Chat on WhatsApp"
+    class="wa-pulse fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-warm-500 text-white font-semibold text-sm shadow-orangeGlow hover:bg-warm-600 transition"
+  >
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.5 0 .16 5.34.16 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.47-8.43ZM12.08 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.23-.37a9.85 9.85 0 0 1-1.51-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/></svg>
+    <span class="hidden sm:inline">Chat on WhatsApp</span>
+  </a>
+
+  <!-- Toast Confirmation Notification -->
+  <div id="toastNotification" class="fixed bottom-24 right-5 z-50 max-w-sm rounded-2xl bg-royal-900 text-white px-5 py-3.5 shadow-cardHover border border-warm-400/50 text-sm opacity-0 translate-y-4 pointer-events-none">
+    <p id="toastMessage" class="font-medium"></p>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-royal-950/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Gallery Preview">
+    <div class="max-w-4xl w-full space-y-3">
+      <div class="flex justify-end">
+        <button type="button" id="closeLightbox" class="px-4 py-2 rounded-xl bg-white/10 text-white text-sm font-semibold hover:bg-white/20 transition">Close ×</button>
+      </div>
+      <div class="rounded-2xl overflow-hidden border border-warm-400/40 bg-royal-900">
+        <img id="lightboxImg" src="" alt="Expanded demo photo" class="w-full max-h-[75vh] object-contain mx-auto" />
+      </div>
+      <p id="lightboxCaption" class="text-center text-sm text-warm-400"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Editable Demo Configuration
+      const CONFIG = {
+        whatsappNumber: '919999999999', // Replace with verified institute WhatsApp number (country code + digits)
+        instituteName: 'Shree Balaji Institute, Janakpuri (Demo)',
+      };
+
+      const yearSpan = document.getElementById('yearSpan');
+      if (yearSpan) yearSpan.textContent = String(new Date().getFullYear());
+
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+          toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 3800);
+      }
+
+      function buildWaUrl(text) {
+        return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(text)}`;
+      }
+
+      function syncWaLinks() {
+        const defaultUrl = buildWaUrl(`Hello ${CONFIG.instituteName}, I would like to enquire about admissions.`);
+        ['heroWaLink', 'drawerWaLink', 'footerWaLink', 'floatingWaBtn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.href = defaultUrl;
+        });
+        document.querySelectorAll('.course-wa-link').forEach((el) => {
+          const course = el.dataset.waCourse || 'a course';
+          el.href = buildWaUrl(`Hello ${CONFIG.instituteName}, I am interested in: ${course}. Please share details.`);
+        });
+        const label = document.getElementById('waTargetLabel');
+        if (label) label.textContent = CONFIG.whatsappNumber;
+      }
+
+      // Config bar update
+      const waConfigInput = document.getElementById('waConfigInput');
+      const waConfigApplyBtn = document.getElementById('waConfigApplyBtn');
+      waConfigApplyBtn?.addEventListener('click', () => {
+        const digits = String(waConfigInput?.value || '').replace(/\D/g, '');
+        if (digits.length >= 8) {
+          CONFIG.whatsappNumber = digits;
+          if (waConfigInput) waConfigInput.value = digits;
+          syncWaLinks();
+          showToast(`Demo WhatsApp number updated to ${digits}`);
+        } else {
+          showToast('Please enter a valid number with country code (at least 8 digits).');
+        }
+      });
+
+      // Mobile menu
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      mobileMenuBtn?.addEventListener('click', () => {
+        const isHidden = mobileDrawer?.classList.contains('hidden');
+        mobileDrawer?.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileDrawer?.classList.add('hidden');
+          mobileMenuBtn?.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // Scroll reveal via IntersectionObserver
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Course filtering
+      const filterBtns = document.querySelectorAll('.course-filter-btn');
+      const courseCards = document.querySelectorAll('.course-card');
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.courseFilter;
+          filterBtns.forEach((b) => {
+            b.className = 'course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-royal-900 border border-royal-900/15 hover:border-warm-500 transition';
+          });
+          btn.className = 'course-filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-royal-900 text-white transition';
+          courseCards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.category === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      // Pre-select course into enquiry form
+      const courseSelect = document.getElementById('courseSelect');
+      document.querySelectorAll('[data-select-course]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const name = btn.dataset.selectCourse || '';
+          if (courseSelect) courseSelect.value = name;
+          document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth' });
+          showToast(`Selected "${name}" in the enquiry form.`);
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.accordion-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          if (!item) return;
+          const open = item.getAttribute('data-open') === 'true';
+          item.setAttribute('data-open', String(!open));
+        });
+      });
+
+      // Lightbox
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      document.querySelectorAll('.gallery-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!lightboxModal || !lightboxImg) return;
+          lightboxImg.src = btn.dataset.lightboxSrc || '';
+          if (lightboxCaption) lightboxCaption.textContent = btn.dataset.lightboxCaption || '';
+          lightboxModal.classList.remove('hidden');
+          lightboxModal.classList.add('flex');
+        });
+      });
+      function closeLightbox() {
+        lightboxModal?.classList.add('hidden');
+        lightboxModal?.classList.remove('flex');
+      }
+      document.getElementById('closeLightbox')?.addEventListener('click', closeLightbox);
+      lightboxModal?.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLightbox();
+      });
+
+      // Enquiry form submit -> WhatsApp
+      const form = document.getElementById('admissionForm');
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = (document.getElementById('studentName')?.value || '').trim();
+        const phone = (document.getElementById('mobileNumber')?.value || '').trim();
+        const course = (courseSelect?.value || '').trim();
+        const message = (document.getElementById('enquiryMessage')?.value || '').trim();
+
+        if (name.length < 2 || phone.replace(/\D/g, '').length < 8 || !course) {
+          showToast('Please enter student name, valid mobile number, and select a course.');
+          return;
+        }
+
+        const formatted = [
+          `Hello ${CONFIG.instituteName},`,
+          'Admission Enquiry Details:',
+          `• Student Name: ${name}`,
+          `• Mobile Number: ${phone}`,
+          `• Class / Course: ${course}`,
+          `• Message: ${message || 'None'}`,
+        ].join('\n');
+
+        showToast('Opening WhatsApp with your pre-filled enquiry...');
+        window.open(buildWaUrl(formatted), '_blank', 'noopener,noreferrer');
+      });
+
+      // Initialize all WhatsApp links
+      syncWaLinks();
+    })();
+  </script>
+</body>
+</html>
